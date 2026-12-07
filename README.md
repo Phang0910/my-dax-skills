@@ -44,6 +44,7 @@ is asking for.
 | `raise-ms-support-ticket` | **Claude in Chrome** (optional) | take the guide-pack path instead — it needs no browser at all |
 | `analyse-ticket` | **Claude in Chrome** or the built-in browser, for ticket images and SQL Execute; **DAXONET Notes** and **Microsoft Learn** for known answers; for code tickets, the standard and custom code folders ([code setup](skills/setup-mydaxskills/reference/code-setup.md)) | it falls back to the built-in browser on its own; without a browser it asks you to run the SQL and paste the images; setup and data tickets need no code; a code ticket without the code shows you the setup steps in the same run and carries on when you type done |
 | `implement-ticket` | **Claude Code** on a dev VM with the **d365fo CLI plugin** (`vs-d365fo-cli-claude-plugin`) and the project's custom code; **SQL JIT** access for dev testing | `setup-mydaxskills` installs the plugin; SQL JIT is asked for when needed, through `Invoke-DevSql.ps1` |
+| `handover-uat` | **Claude Docs** (the `docs` skill), SQL Execute in UAT, and the project profile in `C:\D365Std\projects\` | without a profile it creates one from what it knows; without a browser it asks you to run the SQL |
 | `update-es-weekly-sheet` | **Claude Code**, plus the SharePoint folder synced | it checks first and tells you to switch, and gives you one link + **Sync** for the folder; writes go through your desktop Excel |
 
 The two person-scoped skills — `update-weekly-report` and `update-es-weekly-sheet` — default to **you**, resolved from your Tracker account rather than a name baked into the skill. Pass
@@ -58,6 +59,7 @@ Only `update-es-weekly-sheet` is Claude Code-only — it edits the workbook on y
 | `setup-mydaxskills` | Checks everything the plugin needs on this PC — connectors, browser, standard D365FO code, and optionally the projects' custom code you pick — then sets up what it can and guides you through the rest. Run it by name; it never starts on its own. |
 | `analyse-ticket` | Analyses a ticket to its root cause — reads every journal and image, checks known answers, the custom and standard code, and the real data through SQL Execute (UAT first), then proposes the fix, workaround or setup change. |
 | `implement-ticket` | Builds the fix for an analysed ticket in the project's code — checks the analysis handover, gets one approval for the plan (names and objects), creates everything through the d365fo CLI with DAXONET naming and a feature switch, checks the project is complete, tests in dev when deployed, and hands over. Never checks in. |
+| `handover-uat` | Writes the UAT test document for an implemented ticket as a Claude Doc for a consultant to test from — positive, negative and regression cases with real UAT record IDs, exact steps, and the expected result with the feature on and off. |
 | `draft-progress` | Drafts a short progress/completion note for a Tracker (Redmine) ticket in the house format, shows it with the ticket number for confirmation, then posts it to the ticket. |
 | `draft-email` | Drafts a reply email to a customer or vendor in the house style, then hands it back for you to review and send yourself. |
 | `draft-acknowledge-email` | Drafts the first-response acknowledgement email for a newly registered support case — confirms the Support Case ID and the assigned consultant, both read off Tracker. |
@@ -145,6 +147,26 @@ After a dev deploy it tests with the feature on and off, through a saved SQL JIT
 ([`Invoke-DevSql.ps1`](skills/setup-mydaxskills/scripts/Invoke-DevSql.ps1)): you save it once in
 your own PowerShell; one read-only SELECT per run, rolled back, 200-row cap, expires after 8
 hours. When dev cannot test the case, it tells you to check in and test in UAT.
+
+### handover-uat
+
+Writes the test document a consultant follows in UAT, as a Claude Doc you share with them. It
+reads `implement-ticket`'s handover and the **project profile**, finds real records in UAT with
+SQL Execute (a record on the changed path, plus a known-good one to copy values from), and reads
+the code so the steps pass every check.
+
+The Doc has: what changed, a *Before you test* list (deployment, DB sync, where to switch the
+feature: System administration > Setup > Custom feature management), positive, negative and
+regression cases with the result for the feature on and off, and a troubleshooting table from
+the profile's common UAT blockers.
+
+### Project profiles
+
+`C:\D365Std\projects\<Project>.md`, one per project (format:
+[`project-profile.md`](skills/analyse-ticket/reference/project-profile.md)): environment URLs,
+UAT refresh date, SQL Execute URLs, common UAT blockers, known setup. `analyse-ticket` and
+`handover-uat` read it and add each new fact they confirm. It lives in `C:\D365Std`, not in this
+public repo, because it holds environment URLs.
 
 ### draft-progress
 

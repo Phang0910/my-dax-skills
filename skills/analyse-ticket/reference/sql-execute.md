@@ -6,8 +6,10 @@ SQL Execute is a page inside D365FO:
 https://<environment host>/?cmp=<LEGAL ENTITY>&mi=DEVSQLQueryExecute
 ```
 
-Find the UAT and production hosts in memory or the conversation, or ask the user. The choice of
-environment and of who runs the SQL is in `SKILL.md` Step 4.
+Take the UAT and production hosts from the project profile
+([`project-profile.md`](project-profile.md)), else from memory or the conversation, else ask the
+user and add them to the profile. The choice of environment and of who runs the SQL is in
+`SKILL.md` Step 4.
 
 When UAT does not have the ticket's records, UAT is a copy older than that data. Tell the user
 the refresh gap in one line when you ask about production.

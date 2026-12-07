@@ -83,6 +83,10 @@ it.
 customer asks, the timeline, which claims are checked and which are not, and what the screenshots
 show (with their date format and environment).
 
+Then read the project's profile, `C:\D365Std\projects\<Project>.md`
+([`reference/project-profile.md`](reference/project-profile.md)): environment URLs, UAT refresh
+date, known setup and UAT blockers. Add each new fact you confirm during the analysis.
+
 ## Sort the ticket
 
 Decide from the ticket text and screenshots whether the cause can be in code. Do not tell the user

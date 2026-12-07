@@ -13,8 +13,7 @@ change is built (if asked) and handed over.
 user has the handover below. Check-in is always the user's. Deploy and build only when the user
 asks.
 
-Next skills: `uat-testing` (test cases and the UAT handover; planned, not built yet), then
-`close-ticket`.
+Next skill: `handover-uat` (the UAT test document a consultant tests from).
 
 **Terms.** A **project** is a DAXONET client engagement (one row in the project map, for example
 MTM). A **VS project** is the `.rnrproj` that groups this ticket's elements.
@@ -178,7 +177,7 @@ code is a **baseline error**: report it, do not fix it.
 Feature on: <result>. Feature off: <result>.
 
 ### Not done
-Check-in · <deploy> · <UAT test>.
+Check-in · <deploy> · <UAT test>. Next: /my-dax-skills:handover-uat
 ```
 
 ## Guardrails
