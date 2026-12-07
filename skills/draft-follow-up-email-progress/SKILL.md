@@ -36,6 +36,11 @@ If the progress argument is missing, or is one word like `investigating`, ask wh
 Do not manufacture progress from the journals — a note posted with `draft-progress` is internal
 wording, not a customer sentence.
 
+## Project memory
+
+Once you know the project, read its **Project profile** in DAXONET Notes (how: [`../analyse-ticket/reference/project-profile.md`](../analyse-ticket/reference/project-profile.md)). Use its **Customer** section for contacts and email preferences.
+Before you finish, add each project-wide fact you confirmed in this run.
+
 ## Step 2 — The template
 
 Before you write any free text, read [`../draft-email/reference/ai-tells.md`](../draft-email/reference/ai-tells.md) (AI tells to avoid). It never changes the fixed template lines below.

@@ -40,6 +40,11 @@ user's summary alone.** From the ticket, establish:
 - **The Cc list** — keep everyone already on the thread, including the project helpdesk alias
   (`mmm@helpdesk.daxonet.com` for MMM). Dropping it means the reply never reaches Tracker.
 
+## Project memory
+
+Once you know the project, read its **Project profile** in DAXONET Notes (how: [`../analyse-ticket/reference/project-profile.md`](../analyse-ticket/reference/project-profile.md)). Use its **Customer** section for contacts and email preferences.
+Before you finish, add each project-wide fact you confirmed in this run.
+
 ## Step 2 — The closure format
 
 Before you write any free text, read [`../draft-email/reference/ai-tells.md`](../draft-email/reference/ai-tells.md) (AI tells to avoid). It never changes the fixed template lines below.

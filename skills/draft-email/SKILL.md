@@ -32,6 +32,11 @@ Establish before drafting:
 - **The full Cc list** already on the thread
 - **Who is sending** — the user, or a colleague who owns the thread (see Step 4)
 
+## Project memory
+
+Once you know the project, read its **Project profile** in DAXONET Notes (how: [`../analyse-ticket/reference/project-profile.md`](../analyse-ticket/reference/project-profile.md)). Use its **Customer** section for contacts, email preferences and how they work.
+Before you finish, add each project-wide fact you confirmed in this run.
+
 ## Step 2 — Subject and recipients: copy, do not improve
 
 - **Reuse the subject verbatim**, including any `[#<id>]` prefix the helpdesk added. That prefix is

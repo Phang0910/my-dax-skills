@@ -37,6 +37,11 @@ chasing at the right stage, and only the journals tell you that. From the ticket
 - **What we last told them** — a fix delivered and awaiting confirmation reads differently from
   "this is standard system behaviour and cannot be changed".
 
+## Project memory
+
+Once you know the project, read its **Project profile** in DAXONET Notes (how: [`../analyse-ticket/reference/project-profile.md`](../analyse-ticket/reference/project-profile.md)). Use its **Customer** section for contacts and email preferences.
+Before you finish, add each project-wide fact you confirmed in this run.
+
 ## Step 2 — Work out which follow-up this is, then ask
 
 Compute the stage from the ticket, then confirm with the user using `AskUserQuestion`. Put your

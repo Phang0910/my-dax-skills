@@ -41,10 +41,11 @@ is asking for.
 |---|---|---|
 | everything | the **Tracker** connector | enable it in Claude settings → Connectors |
 | `update-weekly-report`, `kb-this` | the **DAXONET Notes** connector | same place |
+| every ticket skill | the **DAXONET Notes** connector, for the project profile | it carries on without it and lists the facts for you to add |
 | `raise-ms-support-ticket` | **Claude in Chrome** (optional) | take the guide-pack path instead — it needs no browser at all |
 | `analyse-ticket` | **Claude in Chrome** or the built-in browser, for ticket images and SQL Execute; **DAXONET Notes** and **Microsoft Learn** for known answers; for code tickets, the standard and custom code folders ([code setup](skills/setup-mydaxskills/reference/code-setup.md)) | it falls back to the built-in browser on its own; without a browser it asks you to run the SQL and paste the images; setup and data tickets need no code; a code ticket without the code shows you the setup steps in the same run and carries on when you type done |
 | `implement-ticket` | **Claude Code** on a dev VM with the **d365fo CLI plugin** (`vs-d365fo-cli-claude-plugin`) and the project's custom code; **SQL JIT** access for dev testing | `setup-mydaxskills` installs the plugin; SQL JIT is asked for when needed, through `Invoke-DevSql.ps1` |
-| `handover-uat` | **Claude Docs** (the `docs` skill), SQL Execute in UAT, and the project profile in `C:\D365Std\projects\` | without a profile it creates one from what it knows; without a browser it asks you to run the SQL |
+| `handover-uat` | **Claude Docs** (the `docs` skill), SQL Execute in UAT, and the **DAXONET Notes** connector for the project profile | an empty profile gets filled from what it knows; without a browser it asks you to run the SQL |
 | `update-es-weekly-sheet` | **Claude Code**, plus the SharePoint folder synced | it checks first and tells you to switch, and gives you one link + **Sync** for the folder; writes go through your desktop Excel |
 
 The two person-scoped skills — `update-weekly-report` and `update-es-weekly-sheet` — default to **you**, resolved from your Tracker account rather than a name baked into the skill. Pass
@@ -160,13 +161,14 @@ feature: System administration > Setup > Custom feature management), positive, n
 regression cases with the result for the feature on and off, and a troubleshooting table from
 the profile's common UAT blockers.
 
-### Project profiles
+### Project profiles — each project's memory
 
-`C:\D365Std\projects\<Project>.md`, one per project (format:
-[`project-profile.md`](skills/analyse-ticket/reference/project-profile.md)): environment URLs,
-UAT refresh date, SQL Execute URLs, common UAT blockers, known setup. `analyse-ticket` and
-`handover-uat` read it and add each new fact they confirm. It lives in `C:\D365Std`, not in this
-public repo, because it holds environment URLs.
+Every customer project has a **Project profile** page in DAXONET Notes:
+`Projects > <Project> > Project profile`. It holds environment URLs, UAT refresh date, SQL
+Execute links, common UAT blockers, known setup and how the customer works. Every ticket skill
+reads it once it knows the project, and adds each project-wide fact it confirms, so the whole team
+shares one memory per project. Anyone can open the page and correct a line. How skills read and
+update it: [`project-profile.md`](skills/analyse-ticket/reference/project-profile.md).
 
 ### draft-progress
 

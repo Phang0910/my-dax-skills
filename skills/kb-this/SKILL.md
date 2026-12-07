@@ -40,6 +40,11 @@ Establish before drafting:
 **Report only what happened.** If the fix was applied to a deployed package but not to source, the
 KB says exactly that. Never write "resolved" over an outstanding item.
 
+## Project memory
+
+Once you know the project, read its **Project profile** in DAXONET Notes (how: [`../analyse-ticket/reference/project-profile.md`](../analyse-ticket/reference/project-profile.md)). Use it for environment names, known setup and how the customer works.
+Before you finish, add each project-wide fact you confirmed in this run.
+
 ## Step 2 — Read the existing KBs before drafting
 
 **Do not infer the format from one article.** Read every KB under the customer's parent page first.

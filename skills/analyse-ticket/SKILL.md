@@ -83,9 +83,10 @@ it.
 customer asks, the timeline, which claims are checked and which are not, and what the screenshots
 show (with their date format and environment).
 
-Then read the project's profile, `C:\D365Std\projects\<Project>.md`
+Then read the project's **Project profile** in DAXONET Notes
 ([`reference/project-profile.md`](reference/project-profile.md)): environment URLs, UAT refresh
-date, known setup and UAT blockers. Add each new fact you confirm during the analysis.
+date, known setup, UAT blockers, how the customer works. Before the output, add each
+project-wide fact you confirmed during the analysis.
 
 ## Sort the ticket
 

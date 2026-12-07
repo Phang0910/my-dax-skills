@@ -33,6 +33,11 @@ correct. From the ticket, establish:
 If the ticket has **no assignee yet**, say so and ask who to name. Do not guess, and do not
 default to the user.
 
+## Project memory
+
+Once you know the project, read its **Project profile** in DAXONET Notes (how: [`../analyse-ticket/reference/project-profile.md`](../analyse-ticket/reference/project-profile.md)). Use its **Customer** section for contacts and email preferences.
+Before you finish, add each project-wide fact you confirmed in this run.
+
 ## Step 2 — The acknowledgement format
 
 Before you write any free text, read [`../draft-email/reference/ai-tells.md`](../draft-email/reference/ai-tells.md) (AI tells to avoid). It never changes the fixed template lines below.

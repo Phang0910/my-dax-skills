@@ -181,6 +181,11 @@ it, do not mention it, do not build a walkthrough for it.
 
 ---
 
+## Project memory
+
+Once you know the project, read its **Project profile** in DAXONET Notes (how: [`../analyse-ticket/reference/project-profile.md`](../analyse-ticket/reference/project-profile.md)). Use it for the environment URLs, LCS project and environment ids, and known Microsoft issues.
+Before you finish, add each project-wide fact you confirmed in this run.
+
 ## Path A — They file it
 
 The pack is already sent. Add two instructions, no more:

@@ -57,6 +57,11 @@ draft fix or analysis in the journals.
 **Done when** each point is checked. A problem → tell the user in one or two lines, with what you
 found, before Step 3.
 
+## Project memory
+
+Once you know the project, read its **Project profile** in DAXONET Notes (how: [`../analyse-ticket/reference/project-profile.md`](../analyse-ticket/reference/project-profile.md)). Use it for the environments, known setup and feature switches.
+Before you finish, add each project-wide fact you confirmed in this run.
+
 ## Step 2 — Preconditions
 
 1. **Project and code.** Find the project in the project map (`C:\D365Std\CLAUDE.md`, see

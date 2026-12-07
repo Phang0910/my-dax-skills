@@ -34,6 +34,11 @@ Establish these before drafting:
 write "deployed" or "tested" on the user's behalf unless they said so or you saw it happen. If the
 user says they have deployed or checked in, take them at their word.
 
+## Project memory
+
+Once you know the project, read its **Project profile** in DAXONET Notes (how: [`../analyse-ticket/reference/project-profile.md`](../analyse-ticket/reference/project-profile.md)). Use it for environment names and known setup in the note.
+Before you finish, add each project-wide fact you confirmed in this run.
+
 ## Step 2 — Draft the note
 
 House format. **Short is the whole point** — aim for 5–8 lines, hard ceiling ~12.

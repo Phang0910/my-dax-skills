@@ -35,12 +35,12 @@ No implementation found → stop and suggest `/my-dax-skills:implement-ticket`.
 
 ## Step 2 — Read the project profile
 
-Read `C:\D365Std\projects\<Project>.md` — the format and rules are in
+Read the project's **Project profile** in DAXONET Notes — how to find, create and update it is in
 [`../analyse-ticket/reference/project-profile.md`](../analyse-ticket/reference/project-profile.md).
 It gives the UAT URL, legal entity, SQL Execute URL, refresh date and **common UAT blockers**.
 
-No profile → create it from the format, filled with what you know from this conversation, the
-project map and memory. Ask the user only for the UAT URL if you cannot find it.
+An empty profile → fill it with what you know from this conversation. Ask the user only for the
+UAT URL if you cannot find it.
 
 ## Step 3 — Find the test data in UAT
 
@@ -111,7 +111,7 @@ to capture.
 
 ## Step 5 — Hand back and update the profile
 
-Add every new UAT blocker or setup fact you found to the project profile.
+Add every new UAT blocker or setup fact you confirmed to the project profile in Notes.
 
 Then reply with the Doc link and one or two lines: how many cases of each type, and anything
 the consultant must set up first.

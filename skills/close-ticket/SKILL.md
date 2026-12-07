@@ -94,6 +94,11 @@ proposed values — do not refuse:
 - The case is sitting in `In Progress: Customer` (7) or `In Review: Internal` (8) waiting on
   Microsoft, with the Principal Case # still open.
 
+## Project memory
+
+Once you know the project, read its **Project profile** in DAXONET Notes (how: [`../analyse-ticket/reference/project-profile.md`](../analyse-ticket/reference/project-profile.md)). Use it for how the customer works and known setup when you write the Resolution.
+Before you finish, add each project-wide fact you confirmed in this run.
+
 ## Step 2 — Root Cause
 
 Recommend one value from the list, with a one-line reason drawn from the ticket. Then **confirm it

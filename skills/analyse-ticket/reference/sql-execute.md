@@ -6,9 +6,9 @@ SQL Execute is a page inside D365FO:
 https://<environment host>/?cmp=<LEGAL ENTITY>&mi=DEVSQLQueryExecute
 ```
 
-Take the UAT and production hosts from the project profile
-([`project-profile.md`](project-profile.md)), else from memory or the conversation, else ask the
-user and add them to the profile. The choice of environment and of who runs the SQL is in
+Take the UAT and production hosts from the project's profile in DAXONET Notes
+([`project-profile.md`](project-profile.md)), else from the conversation, else ask the user and
+add them to the profile. The choice of environment and of who runs the SQL is in
 `SKILL.md` Step 4.
 
 When UAT does not have the ticket's records, UAT is a copy older than that data. Tell the user
