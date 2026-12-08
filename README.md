@@ -60,7 +60,7 @@ Only `update-es-weekly-sheet` is Claude Code-only — it edits the workbook on y
 | `setup-mydaxskills` | Checks everything the plugin needs on this PC — connectors, browser, standard D365FO code, and optionally the projects' custom code you pick — then sets up what it can and guides you through the rest. Run it by name; it never starts on its own. |
 | `analyse-ticket` | Analyses a ticket to its root cause — reads every journal and image, checks known answers, the custom and standard code, and the real data through SQL Execute (UAT first), then proposes the fix, workaround or setup change. |
 | `implement-ticket` | Builds the fix for an analysed ticket in the project's code — checks the analysis handover, gets one approval for the plan (names and objects), creates everything through the d365fo CLI with DAXONET naming and a feature switch, checks the project is complete, tests in dev when deployed, and hands over. Never checks in. |
-| `handover-uat` | Writes the UAT test document for an implemented ticket as a Claude Doc for a consultant to test from — positive, negative and regression cases with real UAT record IDs, exact steps, and the expected result with the feature on and off. |
+| `handover-uat` | Writes the UAT test document for an implemented ticket as a Claude Doc for a consultant to test from — short, table-based cases with real UAT record IDs, a one-line reason each, and the expected result per feature state, grouped by tester. |
 | `draft-progress` | Drafts a short progress/completion note for a Tracker (Redmine) ticket in the house format, shows it with the ticket number for confirmation, then posts it to the ticket. |
 | `draft-email` | Drafts a reply email to a customer or vendor in the house style, then hands it back for you to review and send yourself. |
 | `draft-acknowledge-email` | Drafts the first-response acknowledgement email for a newly registered support case — confirms the Support Case ID and the assigned consultant, both read off Tracker. |
@@ -156,10 +156,11 @@ reads `implement-ticket`'s handover and the **project profile**, finds real reco
 SQL Execute (a record on the changed path, plus a known-good one to copy values from), and reads
 the code so the steps pass every check.
 
-The Doc has: what changed, a *Before you test* list (deployment, DB sync, where to switch the
-feature: System administration > Setup > Custom feature management), positive, negative and
-regression cases with the result for the feature on and off, and a troubleshooting table from
-the profile's common UAT blockers.
+The Doc is short and table-based: two sentences on what changed, a *Pre-conditions* table
+(environment, where to switch the feature, the date the test data was confirmed), one cases
+section per tester (one section for most tickets; D365 and mobile get their own when both test),
+each case a table row with its data, a one-line reason and the expected result per feature
+state, and a troubleshooting table from the profile's common UAT blockers.
 
 ### Project profiles — each project's memory
 
