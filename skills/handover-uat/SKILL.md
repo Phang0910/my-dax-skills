@@ -112,9 +112,11 @@ feature off = the old behaviour.>
 
 - **Why** is a short justification: the data fact that makes the case pass or fail
   ("Delivered before, but for another item (HPI-588J7B)").
-- **Feature columns follow the tester.** A tester who switches the feature gets FEATURE ON and
-  FEATURE OFF columns. A tester who does not (a mobile developer, an integration caller) gets one
-  **Expected** column with the feature-ON result, and their section says nothing about the feature.
+- **Feature columns follow the tester's access.** The D365 consultant can switch the feature, so
+  their cases get FEATURE ON and FEATURE OFF columns. A tester outside D365 (a mobile developer,
+  an integration caller) cannot switch it and tests the fix with the feature ON only: their cases
+  get one **Expected** column with the feature-ON result, and their section says nothing about the
+  feature. The Pre-conditions feature-switch row names only the D365 cases.
 - **An API caller** gets a `Field | Value` table: Request, Body (values from the case table), what
   each flag means, and the Accepted and Blocked responses.
 - Steps are exact: menu path, button names, field values, record IDs.
@@ -131,4 +133,5 @@ tester runs, and every table has a header row with text.
 Add every new UAT blocker or setup fact you confirmed to the project profile in Notes.
 
 Then reply with the Doc link and one or two lines: how many cases each tester has, and anything
-they must set up first.
+they must set up first. With a tester outside D365, remind the user to switch the feature ON
+before that tester starts.
